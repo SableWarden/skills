@@ -18,7 +18,7 @@ Check the type, length and range of every field on the server. A schema library 
 
 ## Webhooks
 
-Verify the signature over the **raw** body with the library of the sender, refuse old messages, and make sure that the same message twice does not count twice. After a payment, trust the amount from the provider, not from the browser.
+Verify the signature over the **raw** body with the library of the sender. In Express the route needs `express.raw({ type: "application/json" })` and must come **before** `express.json()`. Then refuse old messages, and make sure that the same message twice does not count twice. After a payment, trust the amount from the provider, not from the browser.
 
 ## Changes from a foreign page (CSRF)
 

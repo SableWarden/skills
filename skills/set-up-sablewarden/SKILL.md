@@ -88,6 +88,24 @@ example.com {
 }
 ```
 
+**Caddy behind Cloudflare needs one thing more.** Caddy throws away the address of the visitor unless it trusts Cloudflare, and then SableWarden sees only Cloudflare's addresses. Save the list first (as root):
+
+```bash
+v4=$(curl -fsS https://www.cloudflare.com/ips-v4) && v6=$(curl -fsS https://www.cloudflare.com/ips-v6) &&
+echo trusted_proxies static $v4 $v6 > /etc/caddy/cloudflare-proxies
+```
+
+Then put this at the very top of the Caddyfile, or add `servers` to the block that is already there:
+
+```
+{
+	servers {
+		import /etc/caddy/cloudflare-proxies
+		trusted_proxies_strict
+	}
+}
+```
+
 nginx, inside `location /`:
 
 ```nginx

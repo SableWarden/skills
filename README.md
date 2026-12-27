@@ -35,7 +35,7 @@ Then just ask. The assistant chooses the skill by itself.
 * They tell the assistant to ask before it replaces a key, changes production data or takes a site offline, and to test attacks only on a local copy. An assistant can still make mistakes, so read a command before you approve it.
 * The first three work without SableWarden. Only the last one installs it.
 * A check by an assistant finds many common mistakes, not all of them. With payments or health data, also pay a person to look.
-* The commands and code in the skills were tried. How much better an assistant works with them has not been measured yet.
+* The commands and code in the skills were tried. We also let two AI models, a stronger and a weaker one, work on a small app with about 17 planted holes, with the skills and without. **Both found and repaired nearly all of them even without the skill**, so do not expect more holes found. The clearest gain was with keys left in the Git history: without the skill the weaker model missed them in 3 of 4 tries, with it in none of 4. For SableWarden the difference was large: without the skill the assistants did not know it and could not set it up. This was one app and a few runs, not a scientific study.
 
 Something is wrong or missing? Open an [issue](https://github.com/SableWarden/skills/issues).
 

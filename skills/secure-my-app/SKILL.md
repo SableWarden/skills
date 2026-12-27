@@ -22,7 +22,7 @@ For each one write down who should be allowed to use it and the exact line that 
 
 ## 2. Check in this order
 
-Read the reference when the app has that part.
+Each reference says what to look for and how to repair it without breaking the app.
 
 | Order | Question | Reference |
 |---|---|---|
@@ -44,7 +44,7 @@ Do not fill the report with missing headers and theory. Three real holes are wor
 For each finding, the worst first:
 
 * **What can happen**, in one sentence that a founder understands
-* **Where**: file and line
+* **Where**: file and line, as the file itself counts them
 * **How**: the steps an attacker takes, short
 * **Repair**: what to change
 
@@ -54,10 +54,21 @@ If the user asked only for a check, stop here and offer the repairs. If they ask
 
 ## 5. Repair
 
+**Before you change a part, open its reference from the table above.** The obvious repair often breaks the app or closes only half of the hole. Typical traps:
+
+* The signature of a webhook needs the raw body, so its route comes before the global JSON parser.
+* `security_invoker` on a view that reads `auth.users` makes the view fail. Take the email out or limit the view to the own row.
+* A policy decides about rows, not columns. Against `role = 'admin'` in the own row use rights for single columns.
+* A check of the host name does not stop a redirect or a name that points to a private address.
+* Two requests at the same moment both pass a check that comes before the update. Check and change in one statement.
+
+Then:
+
 * Make the smallest change that closes the hole, in the style of the project. Prefer one shared check to ten copies.
 * Look for the same mistake in the whole project, not only where you found it.
 * Add a test that fails without the repair. For access, user B asks for a record of user A and must be refused.
-* Run the tests of the project. Check that the honest path still works.
+* Run the tests of the project, or start it with made up data. Check that the honest path still works, not only that the attack fails.
+* List every new setting that the user must add before the next deploy, or the app will not start.
 
 ## 6. Finish
 

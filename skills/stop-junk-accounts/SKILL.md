@@ -15,6 +15,8 @@ SableWarden publishes a free list of more than 12,000 domains. Save it in the pr
 curl -fsSL https://raw.githubusercontent.com/SableWarden/sablewarden/main/internal/junkmail/domains.txt -o domains.txt
 ```
 
+If you may not download it, give the user this command and say that the block does nothing until the file is there. Do not write a short list of your own in its place: it looks finished and stops almost nobody.
+
 JavaScript:
 
 ```js

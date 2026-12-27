@@ -31,9 +31,9 @@ select tablename from pg_tables where schemaname = 'public' and not rowsecurity;
 
 * Every table that the API exposes needs row level security **and** fitting policies. Security without a policy refuses everybody, which is safe but breaks the app. A policy `using (true)` lets everybody in.
 * Reading and deleting need `using`, inserting needs `with check`. For updates write both, or a user can hand a row over to someone else.
-* A user may edit their own profile, so `role`, `plan` or `credits` must not be in a row that they can update.
+* A policy decides about rows, not columns. If a user may edit their own row and it holds `role`, `team`, `plan` or `credits`, they can change these too. Give the right for single columns, as below, or move them to another table.
 * Never use `user_metadata` for rights. The user can change it. `app_metadata` is set only by the server.
-* Views skip the rules unless they were created with `security_invoker = true`. Functions with `security definer` skip them too and must check the caller.
+* Views skip the rules unless they were created with `security_invoker = true`. With it, a view that reads `auth.users` fails, because users may not read that table. Leave the email out, or keep the view as it is with `where u.id = auth.uid()` and no rights for `anon`. Functions with `security definer` skip them too and must check the caller.
 * Storage buckets have their own policies. A public bucket is readable by anyone who has the address.
 * The secret or `service_role` key skips all rules. It belongs only on the server, and the code that uses it must check the user itself.
 
@@ -42,6 +42,13 @@ alter table public.notes enable row level security;
 create policy "own notes" on public.notes for all to authenticated
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
+```
+
+A user may change the name in the own row and nothing else:
+
+```sql
+revoke update on public.members from anon, authenticated;
+grant update (name) on public.members to authenticated;
 ```
 
 Before you turn rules on for a table that is in use, find every place that reads it. Otherwise the app stops working.

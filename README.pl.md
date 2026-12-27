@@ -35,7 +35,7 @@ Potem po prostu poproś. Asystent sam wybierze skill. Instrukcje są po angielsk
 * Każą asystentowi pytać, zanim wymieni klucz, zmieni dane produkcyjne lub wyłączy stronę, a ataki sprawdzać tylko na lokalnej kopii. Asystent nadal może się pomylić, więc czytaj polecenia, zanim je zatwierdzisz.
 * Pierwsze trzy działają bez SableWardena. Instaluje go tylko ostatni.
 * Asystent znajdzie wiele typowych błędów, ale nie wszystkie. Przy płatnościach lub danych o zdrowiu zapłać też człowiekowi za sprawdzenie.
-* Polecenia i kod ze skilli zostały wypróbowane. Nie zmierzyliśmy jeszcze, o ile lepiej asystent z nimi pracuje.
+* Polecenia i kod ze skilli zostały wypróbowane. Daliśmy też dwóm modelom AI, mocniejszemu i słabszemu, małą aplikację z około 17 celowo zostawionymi dziurami, ze skillami i bez nich. **Oba znalazły i naprawiły prawie wszystkie także bez skilla**, więc nie licz na więcej znalezionych dziur. Najwyraźniej pomógł przy kluczach zostawionych w historii Gita: bez skilla słabszy model pominął je w 3 z 4 prób, a ze skillem w żadnej z 4. Przy SableWarden różnica była duża: bez skilla asystenci go nie znali i nie umieli go ustawić. To jedna aplikacja i kilka prób, a nie badanie naukowe.
 
 Coś jest źle albo czegoś brakuje? Otwórz [zgłoszenie](https://github.com/SableWarden/skills/issues).
 
