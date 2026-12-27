@@ -1,0 +1,10 @@
+{
+  "name": "sablewarden",
+  "description": "Find and fix security holes in your own app, set up SableWarden, stop junk accounts and act calmly during an attack.",
+  "version": "0.1.0",
+  "author": { "name": "SableWarden", "url": "https://github.com/SableWarden" },
+  "homepage": "https://github.com/SableWarden/skills",
+  "repository": "https://github.com/SableWarden/skills",
+  "license": "Apache-2.0",
+  "keywords": ["security", "owasp", "supabase", "nextjs", "incident-response"]
+}

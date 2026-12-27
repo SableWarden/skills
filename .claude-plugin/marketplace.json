@@ -1,0 +1,8 @@
+{
+  "name": "sablewarden",
+  "description": "Security skills for people who build and run their own apps.",
+  "owner": { "name": "SableWarden", "url": "https://github.com/SableWarden" },
+  "plugins": [
+    { "name": "sablewarden", "source": "./", "description": "Find and fix security holes in your own app, set up SableWarden, stop junk accounts and act calmly during an attack." }
+  ]
+}
